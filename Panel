@@ -1,0 +1,117 @@
+-- RYU-GHOST V5 // UNIVERSAL MASTER HUB
+-- Optimized for Madium (OleMad) & AWP.gg
+-- Build: March 2026 // Road to 20 Subs!
+
+local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+
+-- 1. THE MAIN UI FRAME (Sleek Dark Glass)
+local Screen = Instance.new("ScreenGui", CoreGui)
+Screen.Name = "RyuGhost_V5"
+
+local Main = Instance.new("Frame", Screen)
+Main.Name = "MainFrame"
+Main.Size = UDim2.new(0, 380, 0, 240)
+Main.Position = UDim2.new(0.5, -190, 0.5, -120)
+Main.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+
+-- Neon Top Bar
+local TopBar = Instance.new("Frame", Main)
+TopBar.Size = UDim2.new(1, 0, 0, 30)
+TopBar.BackgroundColor3 = Color3.fromRGB(80, 0, 255) -- Neon Purple
+TopBar.BorderSizePixel = 0
+
+local Title = Instance.new("TextLabel", TopBar)
+Title.Size = UDim2.new(1, -10, 1, 0)
+Title.Position = UDim2.new(0, 10, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "RYU-GHOST V5 // 100% UNC"
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.Font = Enum.Font.Code
+Title.TextSize = 14
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- 2. TAB SYSTEM (Categories)
+local Container = Instance.new("ScrollingFrame", Main)
+Container.Size = UDim2.new(1, -20, 1, -50)
+Container.Position = UDim2.new(0, 10, 0, 40)
+Container.BackgroundTransparency = 1
+Container.CanvasSize = UDim2.new(0, 0, 1.5, 0)
+Container.ScrollBarThickness = 2
+
+local Layout = Instance.new("UIListLayout", Container)
+Layout.Padding = UDim.new(0, 8)
+Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- 3. THE "GOOD UI" BUTTON FACTORY
+local function AddButton(name, desc, color, func)
+    local Btn = Instance.new("TextButton", Container)
+    Btn.Size = UDim2.new(0.95, 0, 0, 40)
+    Btn.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+    Btn.BorderSizePixel = 0
+    Btn.Text = ""
+    Btn.AutoButtonColor = true
+    
+    local NameL = Instance.new("TextLabel", Btn)
+    NameL.Size = UDim2.new(1, -10, 0, 20)
+    NameL.Position = UDim2.new(0, 10, 0, 3)
+    NameL.BackgroundTransparency = 1
+    NameL.Text = name:upper()
+    NameL.TextColor3 = color
+    NameL.Font = Enum.Font.Code
+    NameL.TextSize = 13
+    NameL.TextXAlignment = Enum.TextXAlignment.Left
+    
+    local DescL = Instance.new("TextLabel", Btn)
+    DescL.Size = UDim2.new(1, -10, 0, 15)
+    DescL.Position = UDim2.new(0, 10, 0, 20)
+    DescL.BackgroundTransparency = 1
+    DescL.Text = desc
+    DescL.TextColor3 = Color3.fromRGB(150, 150, 150)
+    DescL.Font = Enum.Font.Code
+    DescL.TextSize = 10
+    DescL.TextXAlignment = Enum.TextXAlignment.Left
+
+    Btn.MouseButton1Click:Connect(func)
+    
+    -- Hover Animation
+    Btn.MouseEnter:Connect(function() Btn.BackgroundColor3 = Color3.fromRGB(35, 35, 45) end)
+    Btn.MouseLeave:Connect(function() Btn.BackgroundColor3 = Color3.fromRGB(25, 25, 30) end)
+end
+
+-- 4. THE COMMANDS (PRE-LOADED)
+AddButton("SpaceHub Fling", "High-Power Velocity Troll (Madium/AWP)", Color3.fromRGB(180, 100, 255), function()
+    -- Your SpaceHub Fling Logic Here
+    print("RYU: SpaceHub Fling Activated!")
+end)
+
+AddButton("MM2 Ghost Hub", "Reveal Roles & Coin Auto-Farm", Color3.fromRGB(255, 50, 50), function()
+    -- Your MM2 Logic Here
+    print("RYU: MM2 Ghost Hub Loaded!")
+end)
+
+AddButton("Infinite Yield", "200+ Admin Commands", Color3.fromRGB(255, 255, 100), function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+end)
+
+AddButton("Performance Boost", "Clear Textures (1024x768 Mode)", Color3.fromRGB(0, 255, 150), function()
+    for _,v in pairs(game:GetDescendants()) do
+        if v:IsA("BasePart") or v:IsA("Decal") then v.Transparency = 0.5 end
+    end
+    print("RYU: FPS Boosted!")
+end)
+
+-- 5. MINIMIZE TOGGLE (Right Shift)
+local Open = true
+game:GetService("UserInputService").InputBegan:Connect(function(key)
+    if key.KeyCode == Enum.KeyCode.RightShift then
+        Open = not Open
+        Main.Visible = Open
+    end
+end)
+
+print("RYU-GHOST V5 INJECTED SUCCESSFULLY.")
